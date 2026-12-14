@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsl:stylesheet 
-    xmlns="http://www.w3.org/1999/xhtml"
+<xsl:stylesheet xmlns="http://www.w3.org/1999/xhtml"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:tei="http://www.tei-c.org/ns/1.0"
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
-    xmlns:hsl="https://hanslick.acdh.oeaw.ac.at/ns/hsl"
-    version="2.0" exclude-result-prefixes="xsl tei xs hsl">
+    xmlns:hsl="https://hanslick.acdh.oeaw.ac.at/ns/hsl" version="2.0" exclude-result-prefixes="xsl tei xs hsl">
     <xsl:import href="./partials/i18n-utils.xsl"/>
+    <xsl:import href="./partials/display-dates.xsl"/>
     <xsl:import href="./partials/html_navbar_i18n.xsl"/>
     <xsl:import href="./partials/html_head.xsl"/>
     <xsl:import href="partials/html_footer_i18n.xsl"/>
@@ -41,43 +40,51 @@
                             <body class="page">
                                 <div class="hfeed site" id="page">
                                     <xsl:call-template name="nav_bar_i18n"/>
-                                    
+
                                     <div class="container-fluid">
-                                            
+
                                         <table class="table entity-table">
                                             <tbody>
                                                 <xsl:if test="./tei:persName[@type='main']/tei:surname/text()">
-                                                <tr>
-                                                    <th>
-                                                        <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Name'"/><xsl:with-param name="en" select="'Name'"/></xsl:call-template>
-                                                    </th>
-                                                    <td>
-                                                        <xsl:value-of select="./tei:persName[@type='main']/tei:surname"/>
-                                                    </td>
-                                                </tr>
-                                                </xsl:if>
-                                                <xsl:if test="./tei:persName[@type='main']/tei:forename/text()">
-                                                <tr>
-                                                    <th>
-                                                        <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Vorname'"/><xsl:with-param name="en" select="'Given name'"/></xsl:call-template>
-                                                    </th>
-                                                    <td>
-                                                        <xsl:value-of select="./tei:persName[@type='main']/tei:forename"/>
-                                                    </td>
-                                                </tr>
-                                                </xsl:if>
-                                                <xsl:if test="./tei:persName[@type='alternative']/tei:surname/text() or
-                                                    .           /tei:persName[@type='alternative']/tei:forename/text()">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Name (alt)'"/><xsl:with-param name="en" select="'Alternative name'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Name'"/>
+                                                                <xsl:with-param name="en" select="'Name'"/>
+                                                            </xsl:call-template>
+                                                        </th>
+                                                        <td>
+                                                            <xsl:value-of select="./tei:persName[@type='main']/tei:surname"/>
+                                                        </td>
+                                                    </tr>
+                                                </xsl:if>
+                                                <xsl:if test="./tei:persName[@type='main']/tei:forename/text()">
+                                                    <tr>
+                                                        <th>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Vorname'"/>
+                                                                <xsl:with-param name="en" select="'Given name'"/>
+                                                            </xsl:call-template>
+                                                        </th>
+                                                        <td>
+                                                            <xsl:value-of select="./tei:persName[@type='main']/tei:forename"/>
+                                                        </td>
+                                                    </tr>
+                                                </xsl:if>
+                                                <xsl:if test="./tei:persName[@type='alternative']/tei:surname/text() or
+                                                    . /tei:persName[@type='alternative']/tei:forename/text()">
+                                                    <tr>
+                                                        <th>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Name (alt)'"/>
+                                                                <xsl:with-param name="en" select="'Alternative name'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <xsl:if test="./tei:persName[@type='alternative']/tei:surname/text()">
                                                                 <xsl:value-of select="./tei:persName[@type='alternative']/tei:surname"/>
                                                             </xsl:if>
-                                                            <xsl:if test="./tei:persName[@type='alternative']/tei:surname/text() and 
-                                                                ./tei:persName[@type='alternative']/tei:forename/text()">
+                                                            <xsl:if test="./tei:persName[@type='alternative']/tei:surname/text() and ./tei:persName[@type='alternative']/tei:forename/text()">
                                                                 <xsl:text>, </xsl:text>
                                                             </xsl:if>
                                                             <xsl:if test="./tei:persName[@type='alternative']/tei:forename/text()">
@@ -89,7 +96,10 @@
                                                 <xsl:if test="@role">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Funktion'"/><xsl:with-param name="en" select="'Role'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Funktion'"/>
+                                                                <xsl:with-param name="en" select="'Role'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <span data-lang="de">Figur</span>
@@ -97,58 +107,87 @@
                                                         </td>
                                                     </tr>
                                                 </xsl:if>
-                                                <xsl:if test="./tei:birth/text()">
-                                                <tr>
-                                                    <th>
-                                                        <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Lebensdaten'"/><xsl:with-param name="en" select="'Life dates'"/></xsl:call-template>
-                                                    </th>
-                                                    <td>
-                                                        <xsl:value-of select="./tei:birth"/>–<xsl:value-of select="./tei:death/text()"/>
-                                                    </td>
-                                                </tr>
+                                                <xsl:variable name="geburtsdatum" select="normalize-space(./tei:birth)"/>
+                                                <xsl:variable name="todesdatum" select="normalize-space(./tei:death)"/>
+                                                <xsl:variable name="lebensdatum" select="normalize-space(./tei:note[@type='lifespan'])"/>
+                                                <xsl:if test="$geburtsdatum or $todesdatum or $lebensdatum">
+                                                    <tr>
+                                                        <th>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Lebensdaten'"/>
+                                                                <xsl:with-param name="en" select="'Life dates'"/>
+                                                            </xsl:call-template>
+                                                        </th>
+                                                        <td>
+                                                            <xsl:choose>
+                                                                <xsl:when test="$geburtsdatum and $todesdatum and $geburtsdatum != $todesdatum">
+                                                                    <xsl:value-of select="hsl:display-dates($geburtsdatum)"/>
+                                                                    <xsl:text>–</xsl:text>
+                                                                    <xsl:value-of select="hsl:display-dates($todesdatum)"/>
+                                                                </xsl:when>
+                                                                <xsl:when test="$lebensdatum">
+                                                                    <xsl:value-of select="hsl:display-dates($lebensdatum)"/>
+                                                                </xsl:when>
+                                                                <xsl:when test="$geburtsdatum">
+                                                                    <xsl:value-of select="hsl:display-dates($geburtsdatum)"/>
+                                                                </xsl:when>
+                                                                <xsl:otherwise>
+                                                                    <xsl:value-of select="hsl:display-dates($todesdatum)"/>
+                                                                </xsl:otherwise>
+                                                            </xsl:choose>
+                                                        </td>
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:occupation/text()">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Beschreibung'"/><xsl:with-param name="en" select="'Description'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Beschreibung'"/>
+                                                                <xsl:with-param name="en" select="'Description'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <ul>
                                                                 <xsl:for-each select="./tei:occupation">
-                                                                    <li><xsl:value-of select="./text()"/></li>
+                                                                    <li>
+                                                                        <xsl:value-of select="./text()"/>
+                                                                    </li>
                                                                 </xsl:for-each>
                                                             </ul>
                                                         </td>
                                                     </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:idno[@subtype='GND']/text()">
-                                                <tr>
-                                                    <th>
+                                                    <tr>
+                                                        <th>
                                                         GND
-                                                    </th>
-                                                    <td>
-                                                        <a href="{./tei:idno[@subtype='GND']}" target="_blank">
-                                                            <xsl:value-of select="tokenize(./tei:idno[@subtype='GND'], '/')[last()]"/>
-                                                        </a>
-                                                    </td>
-                                                </tr>
+                                                        </th>
+                                                        <td>
+                                                            <a href="{./tei:idno[@subtype='GND']}" target="_blank">
+                                                                <xsl:value-of select="tokenize(./tei:idno[@subtype='GND'], '/')[last()]"/>
+                                                            </a>
+                                                        </td>
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:idno[@subtype='WIKIDATA']/text()">
-                                                <tr>
-                                                    <th>
+                                                    <tr>
+                                                        <th>
                                                         Wikidata
-                                                    </th>
-                                                    <td>
-                                                        <a href="{./tei:idno[@subtype='WIKIDATA']}" target="_blank">
-                                                            <xsl:value-of select="tokenize(./tei:idno[@subtype='WIKIDATA'], '/')[last()]"/>
-                                                        </a>
-                                                    </td>
-                                                </tr>
+                                                        </th>
+                                                        <td>
+                                                            <a href="{./tei:idno[@subtype='WIKIDATA']}" target="_blank">
+                                                                <xsl:value-of select="tokenize(./tei:idno[@subtype='WIKIDATA'], '/')[last()]"/>
+                                                            </a>
+                                                        </td>
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:idno[@subtype='PMB']/text()">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Personen der Moderne Basis (PMB)'"/><xsl:with-param name="en" select="'Persons of Modernity Base (PMB)'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Personen der Moderne Basis (PMB)'"/>
+                                                                <xsl:with-param name="en" select="'Persons of Modernity Base (PMB)'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <a href="{./tei:idno[@subtype='PMB']}" target="_blank">
@@ -160,7 +199,10 @@
                                                 <xsl:if test="./tei:idno[@subtype='OEML']/text()">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Oesterreichisches Musiklexikon'"/><xsl:with-param name="en" select="'Austrian Music Lexicon'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Oesterreichisches Musiklexikon'"/>
+                                                                <xsl:with-param name="en" select="'Austrian Music Lexicon'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <a href="{./tei:idno[@subtype='OEML']}" target="_blank">
@@ -172,7 +214,10 @@
                                                 <xsl:if test="./tei:idno[@subtype='OEBL']/text()">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Oesterreichisches Biographisches Lexikon'"/><xsl:with-param name="en" select="'Austrian Biographical Lexicon'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Oesterreichisches Biographisches Lexikon'"/>
+                                                                <xsl:with-param name="en" select="'Austrian Biographical Lexicon'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <a href="{./tei:idno[@subtype='OEBL']}" target="_blank">
@@ -182,28 +227,34 @@
                                                     </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:listBibl[@type='authorOf']">
-                                                <tr>
-                                                    <th>
-                                                        <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Werke (Schoepfer)'"/><xsl:with-param name="en" select="'Works (creator)'"/></xsl:call-template>
-                                                    </th>
-                                                    <td>
-                                                        <ul>
-                                                            <xsl:for-each select="./tei:listBibl/tei:bibl">
-                                                                <xsl:sort select="." data-type="text"/>
-                                                                <li>
-                                                                    <a href="{concat(@n, '.html')}">
-                                                                        <xsl:value-of select="."/>
-                                                                    </a>
-                                                                </li>
-                                                            </xsl:for-each>
-                                                        </ul>
-                                                    </td>
-                                                </tr>
+                                                    <tr>
+                                                        <th>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Werke (Schoepfer)'"/>
+                                                                <xsl:with-param name="en" select="'Works (creator)'"/>
+                                                            </xsl:call-template>
+                                                        </th>
+                                                        <td>
+                                                            <ul>
+                                                                <xsl:for-each select="./tei:listBibl/tei:bibl">
+                                                                    <xsl:sort select="." data-type="text"/>
+                                                                    <li>
+                                                                        <a href="{concat(@n, '.html')}">
+                                                                            <xsl:value-of select="."/>
+                                                                        </a>
+                                                                    </li>
+                                                                </xsl:for-each>
+                                                            </ul>
+                                                        </td>
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:listBibl[@type='characterOf']">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Werke (Figur)'"/><xsl:with-param name="en" select="'Works (character)'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Werke (Figur)'"/>
+                                                                <xsl:with-param name="en" select="'Works (character)'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <ul>
@@ -220,27 +271,33 @@
                                                     </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:noteGrp">
-                                                <tr>
-                                                    <th>
-                                                        <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Erwähnt in'"/><xsl:with-param name="en" select="'Mentioned in'"/></xsl:call-template>
-                                                    </th>
-                                                    <td>
-                                                        <ul>
-                                                            <xsl:for-each select="./tei:noteGrp/tei:note">
-                                                                <li>
-                                                                    <a href="{hsl:target-to-html(string(@target))}">
-                                                                        <xsl:value-of select="./text()"/>
-                                                                    </a>
-                                                                </li>
-                                                            </xsl:for-each>
-                                                        </ul>
-                                                    </td>
-                                                </tr>
+                                                    <tr>
+                                                        <th>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Erwähnt in'"/>
+                                                                <xsl:with-param name="en" select="'Mentioned in'"/>
+                                                            </xsl:call-template>
+                                                        </th>
+                                                        <td>
+                                                            <ul>
+                                                                <xsl:for-each select="./tei:noteGrp/tei:note">
+                                                                    <li>
+                                                                        <a href="{hsl:target-to-html(string(@target))}">
+                                                                            <xsl:value-of select="./text()"/>
+                                                                        </a>
+                                                                    </li>
+                                                                </xsl:for-each>
+                                                            </ul>
+                                                        </td>
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="@cert">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Ueberprueft'"/><xsl:with-param name="en" select="'Verified'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Ueberprueft'"/>
+                                                                <xsl:with-param name="en" select="'Verified'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <xsl:choose>
@@ -258,10 +315,10 @@
                                                 </xsl:if>
                                             </tbody>
                                         </table>
-                                           
-                                    </div><!-- .container-fluid -->
+
+                                    </div>                                    <!-- .container-fluid -->
                                     <xsl:call-template name="html_footer_i18n"/>
-                                </div><!-- .site -->
+                                </div>                                <!-- .site -->
                             </body>
                         </html>
                     </xsl:result-document>
@@ -281,15 +338,18 @@
                             <body class="page">
                                 <div class="hfeed site" id="page">
                                     <xsl:call-template name="nav_bar_i18n"/>
-                                    
-                                    <div class="container-fluid">  
-                                        
-                                        
+
+                                    <div class="container-fluid">
+
+
                                         <table class="table entity-table">
                                             <tbody>
                                                 <tr>
                                                     <th>
-                                                        <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Ortsname'"/><xsl:with-param name="en" select="'Place name'"/></xsl:call-template>
+                                                        <xsl:call-template name="localized-text">
+                                                            <xsl:with-param name="de" select="'Ortsname'"/>
+                                                            <xsl:with-param name="en" select="'Place name'"/>
+                                                        </xsl:call-template>
                                                     </th>
                                                     <td>
                                                         <xsl:choose>
@@ -305,7 +365,10 @@
                                                 <xsl:if test="//tei:placeName[@type='alternative']/text()">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Ortsname (alt)'"/><xsl:with-param name="en" select="'Alternative place name'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Ortsname (alt)'"/>
+                                                                <xsl:with-param name="en" select="'Alternative place name'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <xsl:choose>
@@ -322,103 +385,122 @@
                                                 <xsl:if test="./tei:location[@type='located_in_place']/text()">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Teil von'"/><xsl:with-param name="en" select="'Part of'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Teil von'"/>
+                                                                <xsl:with-param name="en" select="'Part of'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <ul>
                                                                 <xsl:for-each select="./tei:location[@type='located_in_place']">
-                                                                    
+
                                                                     <li>
                                                                         <a href="{./tei:placeName/@key}.html">
                                                                             <xsl:value-of select="./tei:placeName"/>
-                                                                        </a>            
+                                                                        </a>
                                                                     </li>
-                                                                    
+
                                                                 </xsl:for-each>
                                                             </ul>
                                                         </td>
                                                     </tr>
-                                                </xsl:if> 
+                                                </xsl:if>
                                                 <xsl:if test="./tei:country/text()">
-                                                <tr>
-                                                    <th>
-                                                        <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Land'"/><xsl:with-param name="en" select="'Country'"/></xsl:call-template>
-                                                    </th>
-                                                    <td>
-                                                        <xsl:value-of select="./tei:country"/>
-                                                    </td>
-                                                </tr>
+                                                    <tr>
+                                                        <th>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Land'"/>
+                                                                <xsl:with-param name="en" select="'Country'"/>
+                                                            </xsl:call-template>
+                                                        </th>
+                                                        <td>
+                                                            <xsl:value-of select="./tei:country"/>
+                                                        </td>
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:settlement/text()">
-                                                <tr>
-                                                    <th>
-                                                        <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Typ'"/><xsl:with-param name="en" select="'Type'"/></xsl:call-template>
-                                                    </th>
-                                                    <td>
-                                                        <xsl:value-of select="./tei:settlement/@type"/>, <xsl:value-of select="./tei:desc[@type='entity_type']"/>
-                                                    </td>
-                                                </tr>
+                                                    <tr>
+                                                        <th>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Typ'"/>
+                                                                <xsl:with-param name="en" select="'Type'"/>
+                                                            </xsl:call-template>
+                                                        </th>
+                                                        <td>
+                                                            <xsl:value-of select="./tei:settlement/@type"/>
+,                                                            <xsl:value-of select="./tei:desc[@type='entity_type']"/>
+                                                        </td>
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:idno[@subtype='GEONAMES']/text()">
-                                                <tr>
-                                                    <th>
+                                                    <tr>
+                                                        <th>
                                                         Geonames ID
-                                                    </th>
-                                                    <td>
-                                                        <a href="{./tei:idno[@subtype='GEONAMES']}" target="_blank">
-                                                            <xsl:value-of select="tokenize(./tei:idno[@subtype='GEONAMES'], '/')[4]"/>
-                                                        </a>
-                                                    </td>
-                                                </tr>
+                                                        </th>
+                                                        <td>
+                                                            <a href="{./tei:idno[@subtype='GEONAMES']}" target="_blank">
+                                                                <xsl:value-of select="tokenize(./tei:idno[@subtype='GEONAMES'], '/')[4]"/>
+                                                            </a>
+                                                        </td>
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:idno[@subtype='GND']/text()">
-                                                <tr>
-                                                    <th>
+                                                    <tr>
+                                                        <th>
                                                         GND ID
-                                                    </th>
-                                                    <td>
-                                                        <a href="{./tei:idno[@subtype='GND']}" target="_blank">
-                                                            <xsl:value-of select="tokenize(./tei:idno[@subtype='GND'], '/')[last()]"/>
-                                                        </a>
-                                                    </td>
-                                                </tr>
+                                                        </th>
+                                                        <td>
+                                                            <a href="{./tei:idno[@subtype='GND']}" target="_blank">
+                                                                <xsl:value-of select="tokenize(./tei:idno[@subtype='GND'], '/')[last()]"/>
+                                                            </a>
+                                                        </td>
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:idno[@subtype='WIKIDATA']/text()">
-                                                <tr>
-                                                    <th>
+                                                    <tr>
+                                                        <th>
                                                         Wikidata ID
-                                                    </th>
-                                                    <td>
-                                                        <a href="{./tei:idno[@subtype='WIKIDATA']}" target="_blank">
-                                                            <xsl:value-of select="tokenize(./tei:idno[@subtype='WIKIDATA'], '/')[last()]"/>
-                                                        </a>
-                                                    </td>
-                                                </tr>
+                                                        </th>
+                                                        <td>
+                                                            <a href="{./tei:idno[@subtype='WIKIDATA']}" target="_blank">
+                                                                <xsl:value-of select="tokenize(./tei:idno[@subtype='WIKIDATA'], '/')[last()]"/>
+                                                            </a>
+                                                        </td>
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:location/tei:geo/text()">
-                                                <tr>
-                                                    <th>
-                                                        <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Latitude'"/><xsl:with-param name="en" select="'Latitude'"/></xsl:call-template>
-                                                    </th>
-                                                    <td>
-                                                        <xsl:value-of select="tokenize(./tei:location/tei:geo, ', ')[1]"/>
-                                                    </td>
-                                                </tr>
+                                                    <tr>
+                                                        <th>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Latitude'"/>
+                                                                <xsl:with-param name="en" select="'Latitude'"/>
+                                                            </xsl:call-template>
+                                                        </th>
+                                                        <td>
+                                                            <xsl:value-of select="tokenize(./tei:location/tei:geo, ', ')[1]"/>
+                                                        </td>
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:location/tei:geo/text()">
-                                                <tr>
-                                                    <th>
-                                                        <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Longitude'"/><xsl:with-param name="en" select="'Longitude'"/></xsl:call-template>
-                                                    </th>
-                                                    <td>
-                                                        <xsl:value-of select="tokenize(./tei:location/tei:geo, ', ')[2]"/>
-                                                    </td>
-                                                </tr>
+                                                    <tr>
+                                                        <th>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Longitude'"/>
+                                                                <xsl:with-param name="en" select="'Longitude'"/>
+                                                            </xsl:call-template>
+                                                        </th>
+                                                        <td>
+                                                            <xsl:value-of select="tokenize(./tei:location/tei:geo, ', ')[2]"/>
+                                                        </td>
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:noteGrp">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Erwähnt in'"/><xsl:with-param name="en" select="'Mentioned in'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Erwähnt in'"/>
+                                                                <xsl:with-param name="en" select="'Mentioned in'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <ul>
@@ -436,7 +518,10 @@
                                                 <xsl:if test="@cert">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Ueberprueft'"/><xsl:with-param name="en" select="'Verified'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Ueberprueft'"/>
+                                                                <xsl:with-param name="en" select="'Verified'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <xsl:choose>
@@ -454,10 +539,10 @@
                                                 </xsl:if>
                                             </tbody>
                                         </table>
-                                        
-                                    </div><!-- .container-fluid -->
+
+                                    </div>                                    <!-- .container-fluid -->
                                     <xsl:call-template name="html_footer_i18n"/>
-                                </div><!-- .site -->
+                                </div>                                <!-- .site -->
                             </body>
                         </html>
                     </xsl:result-document>
@@ -477,15 +562,18 @@
                             <body class="page">
                                 <div class="hfeed site" id="page">
                                     <xsl:call-template name="nav_bar_i18n"/>
-                                    
-                                    <div class="container-fluid">  
-                                        
+
+                                    <div class="container-fluid">
+
                                         <table class="table entity-table">
                                             <tbody>
                                                 <xsl:if test="./tei:title[@type='main']/text()">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Titel'"/><xsl:with-param name="en" select="'Title'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Titel'"/>
+                                                                <xsl:with-param name="en" select="'Title'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <xsl:value-of select="./tei:title[@type='main']"/>
@@ -495,7 +583,10 @@
                                                 <xsl:if test="./tei:title[@type='alternative']/text()">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Titel (alt)'"/><xsl:with-param name="en" select="'Alternative title'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Titel (alt)'"/>
+                                                                <xsl:with-param name="en" select="'Alternative title'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <xsl:value-of select="./tei:title[@type='alternative']"/>
@@ -505,7 +596,10 @@
                                                 <xsl:if test="./tei:author">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Autor(en)'"/><xsl:with-param name="en" select="'Author(s)'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Autor(en)'"/>
+                                                                <xsl:with-param name="en" select="'Author(s)'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <ul>
@@ -514,17 +608,20 @@
                                                                     <li>
                                                                         <a href="{substring-after(@ref, '#')}.html">
                                                                             <xsl:value-of select="./tei:persName"/>
-                                                                        </a>        
+                                                                        </a>
                                                                     </li>
                                                                 </xsl:for-each>
                                                             </ul>
                                                         </td>
-                                                    </tr>    
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:name[@type='character']">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Figur(en)'"/><xsl:with-param name="en" select="'Character(s)'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Figur(en)'"/>
+                                                                <xsl:with-param name="en" select="'Character(s)'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <ul>
@@ -533,17 +630,20 @@
                                                                     <li>
                                                                         <a href="{substring-after(@ref, '#')}.html">
                                                                             <xsl:value-of select="."/>
-                                                                        </a>        
+                                                                        </a>
                                                                     </li>
                                                                 </xsl:for-each>
                                                             </ul>
                                                         </td>
-                                                    </tr>    
+                                                    </tr>
                                                 </xsl:if>
                                                 <xsl:if test="./tei:date/text()">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Datum'"/><xsl:with-param name="en" select="'Date'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Datum'"/>
+                                                                <xsl:with-param name="en" select="'Date'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <xsl:value-of select="./tei:date"/>
@@ -553,7 +653,10 @@
                                                 <xsl:if test="./tei:biblScope[@type='volume']/text()">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Band'"/><xsl:with-param name="en" select="'Volume'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Band'"/>
+                                                                <xsl:with-param name="en" select="'Volume'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <xsl:value-of select="./tei:biblScope[@type='volume']"/>
@@ -563,7 +666,10 @@
                                                 <xsl:if test="./tei:biblScope[@type='chapter']/text()">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Kapitel'"/><xsl:with-param name="en" select="'Chapter'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Kapitel'"/>
+                                                                <xsl:with-param name="en" select="'Chapter'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <xsl:value-of select="./tei:biblScope[@type='chapter']"/>
@@ -596,15 +702,18 @@
                                                 </xsl:if>
                                                 <xsl:if test="./tei:noteGrp[@type='Werkbezug']">
                                                     <tr>
-                                                        <th><xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Werkbezug'"/><xsl:with-param name="en" select="'Work relation'"/></xsl:call-template></th>
+                                                        <th>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Werkbezug'"/>
+                                                                <xsl:with-param name="en" select="'Work relation'"/>
+                                                            </xsl:call-template>
+                                                        </th>
                                                         <td>
                                                             <ul>
                                                                 <xsl:for-each select="./tei:noteGrp[@type='Werkbezug']/tei:note">
                                                                     <li>
                                                                         <a href="{@target}.html">
-                                                                            <xsl:value-of
-                                                                                select="./text()"
-                                                                            />
+                                                                            <xsl:value-of select="./text()" />
                                                                         </a>
                                                                     </li>
                                                                 </xsl:for-each>
@@ -614,16 +723,18 @@
                                                 </xsl:if>
                                                 <xsl:if test="./tei:idno[@subtype='Digitalisat']/text()">
                                                     <tr>
-                                                        <th><xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Digitalisat'"/><xsl:with-param name="en" select="'Digital copy'"/></xsl:call-template></th>
+                                                        <th>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Digitalisat'"/>
+                                                                <xsl:with-param name="en" select="'Digital copy'"/>
+                                                            </xsl:call-template>
+                                                        </th>
                                                         <td>
                                                             <ul>
                                                                 <xsl:for-each select="./tei:idno[@subtype = 'Digitalisat']">
                                                                     <li>
-                                                                        <a href="{./text()}"
-                                                                            target="_blank">
-                                                                            <xsl:value-of
-                                                                                select="./text()"
-                                                                            />
+                                                                        <a href="{./text()}" target="_blank">
+                                                                            <xsl:value-of select="./text()" />
                                                                         </a>
                                                                     </li>
                                                                 </xsl:for-each>
@@ -634,7 +745,10 @@
                                                 <xsl:if test="./tei:lang/text()">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Sprache'"/><xsl:with-param name="en" select="'Language'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Sprache'"/>
+                                                                <xsl:with-param name="en" select="'Language'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <xsl:value-of select="./tei:lang"/>
@@ -644,7 +758,10 @@
                                                 <xsl:if test="./tei:noteGrp">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Erwähnt in'"/><xsl:with-param name="en" select="'Mentioned in'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Erwähnt in'"/>
+                                                                <xsl:with-param name="en" select="'Mentioned in'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <ul>
@@ -662,7 +779,10 @@
                                                 <xsl:if test="@cert">
                                                     <tr>
                                                         <th>
-                                                            <xsl:call-template name="localized-text"><xsl:with-param name="de" select="'Ueberprueft'"/><xsl:with-param name="en" select="'Verified'"/></xsl:call-template>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Ueberprueft'"/>
+                                                                <xsl:with-param name="en" select="'Verified'"/>
+                                                            </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <xsl:choose>
@@ -680,17 +800,17 @@
                                                 </xsl:if>
                                             </tbody>
                                         </table>
-                                        
-                                    </div><!-- .container-fluid -->
+
+                                    </div>                                    <!-- .container-fluid -->
                                     <xsl:call-template name="html_footer_i18n"/>
-                                </div><!-- .site -->
+                                </div>                                <!-- .site -->
                             </body>
                         </html>
                     </xsl:result-document>
                 </xsl:for-each>
             </xsl:when>
-            
+
         </xsl:choose>
     </xsl:template>
-    
+
 </xsl:stylesheet>
