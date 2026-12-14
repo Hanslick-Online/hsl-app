@@ -185,7 +185,26 @@
                                     </xsl:choose>                                    
                                 </td>
                                 <td>
-                                    <xsl:value-of select="./tei:birth"/>––<xsl:value-of select="./tei:death/text()"/>
+                                    <xsl:variable name="geburtsdatum" select="normalize-space(./tei:birth)"/>
+                                    <xsl:variable name="todesdatum" select="normalize-space(./tei:death)"/>
+                                    <xsl:variable name="lebensdatum" select="normalize-space(./tei:note[@type='lifespan'])"/>
+                                    <xsl:value-of select="$lebensdatum"/>
+                                    <!-- <xsl:choose>
+                                        <xsl:when test="$geburtsdatum and $todesdatum and $geburtsdatum != $todesdatum">
+                                            <xsl:value-of select="$geburtsdatum"/>
+                                            <xsl:text>–</xsl:text>
+                                            <xsl:value-of select="$todesdatum"/>
+                                        </xsl:when>
+                                        <xsl:when test="$lebensdatum">
+                                            <xsl:value-of select="$lebensdatum"/>
+                                        </xsl:when>
+                                        <xsl:when test="$geburtsdatum">
+                                            <xsl:value-of select="$geburtsdatum"/>
+                                        </xsl:when>
+                                        <xsl:otherwise>
+                                            <xsl:value-of select="$todesdatum"/>
+                                        </xsl:otherwise>
+                                    </xsl:choose> -->
                                 </td>
                                 <td>
                                     <xsl:if test="./tei:occupation">
