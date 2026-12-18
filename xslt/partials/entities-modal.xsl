@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet xmlns="http://www.w3.org/1999/xhtml"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tei="http://www.tei-c.org/ns/1.0"
-    xmlns:xs="http://www.w3.org/2001/XMLSchema" exclude-result-prefixes="xs xsl tei" version="2.0">
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:hsl="https://hanslick.acdh.oeaw.ac.at/ns/hsl"
+    exclude-result-prefixes="xs xsl tei hsl" version="2.0">
+    <xsl:import href="./i18n-utils.xsl"/>
+    <xsl:import href="./display-dates.xsl"/>
+
     <xsl:output encoding="UTF-8" media-type="text/html" method="xhtml" version="1.0" indent="yes"
         omit-xml-declaration="yes"/>
 
@@ -33,8 +38,14 @@
                             <h1 class="modal-title fs-5" id="staticBackdropLabel">
                                 <xsl:value-of select="$norm-name"/>
                             </h1>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                aria-label="Close"/>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal">
+                                <span class="visually-hidden">
+                                    <xsl:call-template name="localized-text">
+                                        <xsl:with-param name="de" select="'Schließen'"/>
+                                        <xsl:with-param name="en" select="'Close'"/>
+                                    </xsl:call-template>
+                                </span>
+                            </button>
                         </div>
                         <div class="modal-body">
                             <table>
@@ -42,7 +53,7 @@
                                     <xsl:if test="./tei:persName[@type='alternative']/tei:surname/text() or 
                                                     ./tei:persName[@type = 'alternative']/tei:surname/text()">
                                         <tr>
-                                            <th> Name (alt) </th>
+                                            <th>Name (alt.)</th>
                                             <td>
                                                 <xsl:if
                                                   test="./tei:persName[@type = 'alternative']/tei:surname/text()">
@@ -65,15 +76,45 @@
                                             </td>
                                         </tr>
                                     </xsl:if>
-                                    <xsl:if test="./tei:birth/text()">
+                                    <xsl:variable name="geburtsdatum" select="normalize-space(./tei:birth)"/>
+                                    <xsl:variable name="todesdatum" select="normalize-space(./tei:death)"/>
+                                    <xsl:variable name="lebensdatum" select="normalize-space(./tei:note[@type='lifespan'])"/>
+                                    <xsl:if test="$geburtsdatum or $todesdatum or $lebensdatum">
                                         <tr>
-                                            <th>Lebensdaten</th>
-                                            <td><xsl:value-of select="./tei:birth/text()"/>–<xsl:value-of select="./tei:death/text()"/></td>
+                                            <th>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="'Lebensdaten'"/>
+                                                                <xsl:with-param name="en" select="'Life dates'"/>
+                                                            </xsl:call-template>
+                                            </th>
+                                            <td>
+                                                            <xsl:choose>
+                                                                <xsl:when test="$geburtsdatum and $todesdatum and $geburtsdatum != $todesdatum">
+                                                                    <xsl:value-of select="hsl:display-dates($geburtsdatum)"/>
+                                                                    <xsl:text>–</xsl:text>
+                                                                    <xsl:value-of select="hsl:display-dates($todesdatum)"/>
+                                                                </xsl:when>
+                                                                <xsl:when test="$lebensdatum">
+                                                                    <xsl:value-of select="hsl:display-dates($lebensdatum)"/>
+                                                                </xsl:when>
+                                                                <xsl:when test="$geburtsdatum">
+                                                                    <xsl:value-of select="hsl:display-dates($geburtsdatum)"/>
+                                                                </xsl:when>
+                                                                <xsl:otherwise>
+                                                                    <xsl:value-of select="hsl:display-dates($todesdatum)"/>
+                                                                </xsl:otherwise>
+                                                            </xsl:choose>
+                                            </td>
                                         </tr>
                                     </xsl:if>
                                     <xsl:if test="./tei:occupation/text()">
                                         <tr>
-                                            <th>Beschreibung</th>
+                                            <th>
+                                                <xsl:call-template name="localized-text">
+                                                    <xsl:with-param name="de" select="'Beschreibung'"/>
+                                                    <xsl:with-param name="en" select="'Description'"/>
+                                                </xsl:call-template>
+                                            </th>
                                             <td>
                                                 <ul>
                                                     <xsl:for-each select="./tei:occupation">
@@ -87,7 +128,12 @@
                                     </xsl:if>
                                     <xsl:if test="./tei:listBibl[@type = 'characterOf']">
                                         <tr>
-                                            <th>Werk</th>
+                                             <th>
+                                                <xsl:call-template name="localized-text">
+                                                    <xsl:with-param name="de" select="'Werke (Figur)'"/>
+                                                    <xsl:with-param name="en" select="'Works (character)'"/>
+                                                </xsl:call-template>
+                                            </th>
                                             <td>
                                                 <ul>
                                                     <xsl:for-each select="./tei:listBibl/tei:bibl">
@@ -158,7 +204,10 @@
                                     <xsl:if test="@cert">
                                         <tr>
                                             <th>
-                                                Überprüft
+                                                <xsl:call-template name="localized-text">
+                                                    <xsl:with-param name="de" select="'Überprüft'"/>
+                                                    <xsl:with-param name="en" select="'Verified'"/>
+                                                </xsl:call-template>
                                             </th>
                                             <td>
                                                 <xsl:choose>
@@ -175,7 +224,12 @@
                                     <tr>
                                         <th></th>
                                         <td style="padding-top: 1em;">
-                                            <a href="{concat(@xml:id, '.html')}"> Weitere Details </a>
+                                            <a href="{concat(@xml:id, '.html')}">
+                                                <xsl:call-template name="localized-text">
+                                                    <xsl:with-param name="de" select="'Weitere Details'"/>
+                                                    <xsl:with-param name="en" select="'Further details'"/>
+                                                </xsl:call-template>
+                                            </a>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -183,7 +237,12 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary"
-                                data-bs-dismiss="modal">Close</button>
+                                data-bs-dismiss="modal">
+                                <xsl:call-template name="localized-text">
+                                    <xsl:with-param name="de" select="'Schließen'"/>
+                                    <xsl:with-param name="en" select="'Close'"/>
+                                </xsl:call-template>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -204,8 +263,14 @@
                                             (./tei:placeName[@type = 'main'])"
                                 />
                             </h1>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                aria-label="Close"/>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal">
+                                <span class="visually-hidden">
+                                    <xsl:call-template name="localized-text">
+                                        <xsl:with-param name="de" select="'Schließen'"/>
+                                        <xsl:with-param name="en" select="'Close'"/>
+                                    </xsl:call-template>
+                                </span>
+                            </button>
                         </div>
                         <div class="modal-body">
                             <table>
@@ -306,7 +371,12 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary"
-                                data-bs-dismiss="modal">Close</button>
+                                data-bs-dismiss="modal">
+                                <xsl:call-template name="localized-text">
+                                    <xsl:with-param name="de" select="'Schließen'"/>
+                                    <xsl:with-param name="en" select="'Close'"/>
+                                </xsl:call-template>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -321,8 +391,14 @@
                             <h1 class="modal-title fs-5" id="staticBackdropLabel">
                                 <xsl:value-of select="./tei:title[@type = 'main']"/>
                             </h1>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                aria-label="Close"/>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal">
+                                <span class="visually-hidden">
+                                    <xsl:call-template name="localized-text">
+                                        <xsl:with-param name="de" select="'Schließen'"/>
+                                        <xsl:with-param name="en" select="'Close'"/>
+                                    </xsl:call-template>
+                                </span>
+                            </button>
                         </div>
                         <div class="modal-body">
                             <table>
@@ -477,7 +553,12 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary"
-                                data-bs-dismiss="modal">Close</button>
+                                data-bs-dismiss="modal">
+                                <xsl:call-template name="localized-text">
+                                    <xsl:with-param name="de" select="'Schließen'"/>
+                                    <xsl:with-param name="en" select="'Close'"/>
+                                </xsl:call-template>
+                            </button>
                         </div>
                     </div>
                 </div>
