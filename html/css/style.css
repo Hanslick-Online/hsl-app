@@ -1208,3 +1208,7 @@ ol {
 .download-index-link {
     text-align: center;
 }
+
+.work-title {
+    font-style: italic;
+}
