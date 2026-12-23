@@ -485,29 +485,11 @@ sup {
     width: 426px ;
 }
 
-.entity-table ul li {
+.entity-table ul, .modal-body ul , #listbibl ul, .table ul {
     list-style: none;
-}
-
-.entity-table ul {
     padding: 0;
 }
 
-#listbibl ul {
-    padding: 0;
-}
-
-#listbibl ul li {
-    list-style: none;
-}
-
-.table ul {
-    padding: 0;
-}
-
-.table ul li {
-    list-style: none;
-}
 
 .noParNum {
     display: inline-block;
