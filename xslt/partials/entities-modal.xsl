@@ -388,9 +388,17 @@
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
                         <div class="modal-header">
+                            <div>
+
                             <h1 class="modal-title fs-5" id="staticBackdropLabel">
                                 <xsl:value-of select="./tei:title[@type = 'main']"/>
-                            </h1>
+                            </h1 >
+                            <xsl:if test="./tei:title[@type = 'alternative']/text()">
+                                <h2 class="modal-title fs-6">
+                                    <xsl:value-of select="concat(./tei:title[@type = 'alternative'], ' (alt.)')"/>
+                                </h2>
+                            </xsl:if>
+                            </div>
                             <button type="button" class="btn-close" data-bs-dismiss="modal">
                                 <span class="visually-hidden">
                                     <xsl:call-template name="localized-text">
@@ -417,15 +425,6 @@
                                                         </li>
                                                     </xsl:for-each>
                                                 </ul>
-                                            </td>
-                                        </tr>
-                                    </xsl:if>
-                                    <xsl:if test="./tei:title[@type = 'alternative']/text()">
-                                        <tr>
-                                            <th> Alternativtitel </th>
-                                            <td>
-                                                <xsl:value-of
-                                                    select="./tei:title[@type = 'alternative']"/>
                                             </td>
                                         </tr>
                                     </xsl:if>
