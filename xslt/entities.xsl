@@ -93,7 +93,7 @@
                                                         </td>
                                                     </tr>
                                                 </xsl:if>
-                                                <xsl:if test="@role">
+                                                <xsl:if test="@role='fictional'">
                                                     <tr>
                                                         <th>
                                                             <xsl:call-template name="localized-text">
@@ -107,6 +107,9 @@
                                                         </td>
                                                     </tr>
                                                 </xsl:if>
+                                                <xsl:variable name="authorof" select="./tei:listBibl[@type='authorOf']/tei:bibl"/>
+                                                <xsl:variable name="characterof" select="./tei:listBibl[@type='characterOf']/tei:bibl"/>
+                                                <xsl:variable name="createdby" select="document('../data/indices/listbibl.xml')//tei:bibl[@xml:id = $characterof/@n]/tei:author/tei:persName"/>
                                                 <xsl:variable name="geburtsdatum" select="normalize-space(./tei:birth)"/>
                                                 <xsl:variable name="todesdatum" select="normalize-space(./tei:death)"/>
                                                 <xsl:variable name="lebensdatum" select="normalize-space(./tei:note[@type='lifespan'])"/>
@@ -226,17 +229,17 @@
                                                         </td>
                                                     </tr>
                                                 </xsl:if>
-                                                <xsl:if test="./tei:listBibl[@type='authorOf']">
+                                                <xsl:if test="$authorof">
                                                     <tr>
                                                         <th>
                                                             <xsl:call-template name="localized-text">
-                                                                <xsl:with-param name="de" select="'Werke (Schoepfer)'"/>
-                                                                <xsl:with-param name="en" select="'Works (creator)'"/>
+                                                                <xsl:with-param name="de" select="if (count($authorof) = 1) then 'Werk (Schoepfer)' else 'Werke (Schoepfer)'"/>
+                                                                <xsl:with-param name="en" select="if (count($authorof) = 1) then 'Work (creator)' else 'Works (creator)'"/>
                                                             </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <ul>
-                                                                <xsl:for-each select="./tei:listBibl/tei:bibl">
+                                                                <xsl:for-each select="$authorof">
                                                                     <xsl:sort select="." data-type="text"/>
                                                                     <li>
                                                                         <a href="{concat(@n, '.html')}">
@@ -248,20 +251,42 @@
                                                         </td>
                                                     </tr>
                                                 </xsl:if>
-                                                <xsl:if test="./tei:listBibl[@type='characterOf']">
+                                                <xsl:if test="$characterof">
                                                     <tr>
                                                         <th>
                                                             <xsl:call-template name="localized-text">
-                                                                <xsl:with-param name="de" select="'Werke (Figur)'"/>
-                                                                <xsl:with-param name="en" select="'Works (character)'"/>
+                                                                <xsl:with-param name="de" select="if (count($characterof) = 1) then 'Werk (Figur)' else 'Werke (Figur)'"/>
+                                                                <xsl:with-param name="en" select="if (count($characterof) = 1) then 'Work (character)' else 'Works (character)'"/>
                                                             </xsl:call-template>
                                                         </th>
                                                         <td>
                                                             <ul>
-                                                                <xsl:for-each select="./tei:listBibl/tei:bibl">
+                                                                <xsl:for-each select="$characterof">
                                                                     <xsl:sort select="." data-type="text"/>
                                                                     <li>
-                                                                        <a href="{concat(@n, '.html')}">
+                                                                        <a href="{concat(@n, '.html')}" class="work-title">
+                                                                            <xsl:value-of select="."/>
+                                                                        </a>
+                                                                    </li>
+                                                                </xsl:for-each>
+                                                            </ul>
+                                                        </td>
+                                                    </tr>
+                                                </xsl:if>
+                                                <xsl:if test="$createdby">
+                                                    <tr>
+                                                        <th>
+                                                            <xsl:call-template name="localized-text">
+                                                                <xsl:with-param name="de" select="if (count($createdby) = 1) then 'Autor' else 'Autoren'"/>
+                                                                <xsl:with-param name="en" select="if (count($createdby) = 1) then 'Author' else 'Authors'"/>
+                                                            </xsl:call-template>
+                                                        </th>
+                                                        <td>
+                                                            <ul>
+                                                                <xsl:for-each select="$createdby">
+                                                                    <xsl:sort select="." data-type="text"/>
+                                                                    <li>
+                                                                        <a href="{concat(substring-after(../@ref, '#'), '.html')}">
                                                                             <xsl:value-of select="."/>
                                                                         </a>
                                                                     </li>

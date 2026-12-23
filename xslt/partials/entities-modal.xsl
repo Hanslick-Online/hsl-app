@@ -36,6 +36,13 @@
                             <div>
                                 <h1 class="modal-title fs-5" id="staticBackdropLabel">
                                     <xsl:value-of select="$norm-name"/>
+
+                                    <xsl:if test="@role='fictional'">
+                                        <xsl:call-template name="localized-text">
+                                            <xsl:with-param name="de" select="' (Figur)'"/>
+                                            <xsl:with-param name="en" select="' (character)'"/>
+                                        </xsl:call-template>
+                                    </xsl:if>
                                 </h1>
                                 <xsl:if test="./tei:persName[@type='alternative']/tei:surname/text() or ./tei:persName[@type = 'alternative']/tei:surname/text()">
                                     <h2 class="modal-title fs-6">
@@ -67,6 +74,8 @@
                                     <xsl:variable name="geburtsdatum" select="normalize-space(./tei:birth)"/>
                                     <xsl:variable name="todesdatum" select="normalize-space(./tei:death)"/>
                                     <xsl:variable name="lebensdatum" select="normalize-space(./tei:note[@type='lifespan'])"/>
+                                    <xsl:variable name="characterof" select="./tei:listBibl[@type = 'characterOf']"/>
+                                    <xsl:variable name="createdby" select="document('../../data/indices/listbibl.xml')//tei:bibl[@xml:id = $characterof/tei:bibl/@n]/tei:author/tei:persName"/>
                                     <xsl:if test="$geburtsdatum or $todesdatum or $lebensdatum">
                                         <tr>
                                             <th>
@@ -116,19 +125,38 @@
                                             </td>
                                         </tr>
                                     </xsl:if>
-                                    <xsl:if test="./tei:listBibl[@type = 'characterOf']">
+                                    <xsl:if test="$characterof">
                                         <tr>
                                             <th>
                                                 <xsl:call-template name="localized-text">
-                                                    <xsl:with-param name="de" select="'Werke (Figur)'"/>
-                                                    <xsl:with-param name="en" select="'Works (character)'"/>
+                                                    <xsl:with-param name="de" select="if (count($characterof) = 1) then 'Werk' else 'Werke'"/>
+                                                    <xsl:with-param name="en" select="if (count($characterof) = 1) then 'Work' else 'Works'"/>
                                                 </xsl:call-template>
                                             </th>
                                             <td>
                                                 <ul>
-                                                    <xsl:for-each select="./tei:listBibl/tei:bibl">
+                                                    <xsl:for-each select="$characterof">
                                                         <li>
-                                                            <xsl:value-of select="./text()"/>
+                                                            <span class="work-title"><xsl:value-of select="."/></span>
+                                                        </li>
+                                                    </xsl:for-each>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                    </xsl:if>
+                                    <xsl:if test="$createdby">
+                                        <tr>
+                                            <th>
+                                                <xsl:call-template name="localized-text">
+                                                    <xsl:with-param name="de" select="if (count($createdby) = 1) then 'Autor' else 'Autoren'"/>
+                                                    <xsl:with-param name="en" select="if (count($createdby) = 1) then 'Author' else 'Authors'"/>
+                                                </xsl:call-template>
+                                            </th>
+                                            <td>
+                                                <ul>
+                                                    <xsl:for-each select="$createdby">
+                                                        <li>
+                                                            <xsl:value-of select="."/>
                                                         </li>
                                                     </xsl:for-each>
                                                 </ul>
@@ -475,7 +503,7 @@
                                         <tr>
                                             <th> Digitalisat </th>
                                             <td>vorhanden
-                                                                                                                                                                                                                                                                                                                                                                                                                        <!--<ul>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <!--<ul>
                                                     <xsl:for-each select="./tei:idno[@subtype = 'Digitalisat']">
                                                         <li>
                                                             <a href="{./text()}" target="_blank">
