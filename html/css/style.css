@@ -540,8 +540,25 @@ sup {
     margin: 0 1.5em 0 0;
 }
 
+.linenumbers[data-label]::before {
+    content: attr(data-label);
+}
+
+.pb[data-page-label]::before {
+    content: attr(data-page-label);
+}
+
 .wrdbreak {
     color: #000;
+}
+
+.wrdbreak[data-hyphen]::before {
+    content: attr(data-hyphen);
+}
+
+.word-line-break::before {
+    content: "\A";
+    white-space: pre;
 }
 
 .footnote_text .cit .quote .pb, .footnote_text li span .pb {
@@ -1211,4 +1228,12 @@ ol {
 
 .work-title {
     font-style: italic;
+}
+
+.searchable {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    white-space: nowrap;
 }

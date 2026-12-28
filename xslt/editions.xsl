@@ -17,6 +17,7 @@
     <xsl:import href="partials/next-prev-page.xsl"/>
     <xsl:import href="partials/document-download.xsl"/>
     <xsl:import href="partials/image-source.xsl"/>
+    <xsl:import href="partials/searchable-breaks.xsl"/>
 
     <xsl:template match="/">
         <xsl:variable name="doc_title">
@@ -214,7 +215,9 @@
         </p>
     </xsl:template>
     <xsl:template match="tei:lb">
-        <br/>
+        <xsl:call-template name="searchable-line-break">
+            <xsl:with-param name="toggleable" select="false()"/>
+        </xsl:call-template>
     </xsl:template>
     <xsl:template match="tei:emph">
         <em>
@@ -331,42 +334,30 @@
         <xsl:choose>
             <xsl:when test="ancestor::tei:p and not(preceding-sibling::tei:list)">
                 <span class="anchor-pb" source="{@facs}"></span>
-                <span class="pb">
-                    <xsl:value-of select="@n"/>
-                </span>
+                <xsl:call-template name="searchable-page-label"/>
             </xsl:when>
             <xsl:when test="ancestor::tei:p and preceding-sibling::tei:list">
                 <span class="anchor-pb" source="{@facs}"></span>
                 <p class="indentedP">
-                    <span class="pb">
-                        <xsl:value-of select="@n"/>
-                    </span>
+                    <xsl:call-template name="searchable-page-label"/>
                 </p>
             </xsl:when>
             <xsl:when test="ancestor::tei:list">
                 <span class="anchor-pb" source="{@facs}"></span>
-                <span class="pb">
-                    <xsl:value-of select="@n"/>
-                </span>
+                <xsl:call-template name="searchable-page-label"/>
             </xsl:when>
             <xsl:when test="ancestor::tei:note">
                 <span class="anchor-pb" source="{@facs}"></span>
-                <span class="pb">
-                    <xsl:value-of select="@n"/>
-                </span>
+                <xsl:call-template name="searchable-page-label"/>
             </xsl:when>
             <xsl:when test="ancestor::tei:front">
                 <span class="anchor-pb" source="{@facs}"></span>
-                <span class="pb">
-                    <xsl:value-of select="@n"/>
-                </span>
+                <xsl:call-template name="searchable-page-label"/>
             </xsl:when>
             <xsl:otherwise>
                 <p class="indentedP">
                     <span class="anchor-pb" source="{@facs}"></span>
-                    <span class="pb">
-                        <xsl:value-of select="@n"/>
-                    </span>
+                    <xsl:call-template name="searchable-page-label"/>
                 </p>
             </xsl:otherwise>
         </xsl:choose>

@@ -18,6 +18,7 @@
     <xsl:import href="partials/next-prev-page.xsl"/>
     <xsl:import href="partials/document-download.xsl"/>
     <xsl:import href="partials/image-source.xsl"/>
+    <xsl:import href="partials/searchable-breaks.xsl"/>
 
     <xsl:template match="/">
         <xsl:variable name="doc_title">
@@ -103,7 +104,7 @@
                         <xsl:otherwise>-</xsl:otherwise>
                     </xsl:choose>
                 </xsl:variable>
-                <span class="pb wrdbreak"><xsl:value-of select="$hyphenMark" /></span>
+                <span class="pb wrdbreak" data-hyphen="{$hyphenMark}" aria-hidden="true"></span>
             </xsl:when>
             <xsl:otherwise>
                 <xsl:value-of select="."/>
@@ -235,12 +236,8 @@
         </p>
     </xsl:template>
 
-    <xsl:template match="tei:cb">
-        <br class="pb badge-item"/>
-    </xsl:template>
-
-    <xsl:template match="tei:lb">
-        <br class="pb badge-item"/>
+    <xsl:template match="tei:cb | tei:lb">
+        <xsl:call-template name="searchable-line-break"/>
     </xsl:template>
 
     <xsl:template match="tei:space">
@@ -326,9 +323,7 @@
         <xsl:variable name="facs_url"
     select="replace((ancestor::tei:TEI//tei:surface[@xml:id=$facs]/tei:graphic/@url)[1], '.jpeg', '')"/>
         <span class="anchor-pb" source="hsl-vms/{$facs_url}" />
-        <span class="pb">
-            <xsl:value-of select="@n"/>
-        </span>
+        <xsl:call-template name="searchable-page-label"/>
     </xsl:template>
 
     <xsl:template match="tei:cit">

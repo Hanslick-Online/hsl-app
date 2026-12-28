@@ -129,7 +129,7 @@
                         <xsl:otherwise>-</xsl:otherwise>
                     </xsl:choose>
                 </xsl:variable>
-                <span class="pb wrdbreak"><xsl:value-of select="$hyphenMark" /></span>
+                <span class="pb wrdbreak" data-hyphen="{$hyphenMark}" aria-hidden="true"></span>
             </xsl:when>
             <xsl:otherwise>
                 <xsl:value-of select="."/>
@@ -193,7 +193,14 @@
     </xsl:template>
     <xsl:template match="tei:lb">
         <xsl:if test="ancestor::tei:p and not(ancestor::tei:note)">
-            <br class="pb badge-item"/>
+            <xsl:choose>
+                <xsl:when test="@break = 'no'">
+                    <span class="pb word-line-break badge-item" aria-hidden="true"></span>
+                </xsl:when>
+                <xsl:otherwise>
+                    <br class="pb badge-item"/>
+                </xsl:otherwise>
+            </xsl:choose>
             <a>
                 <xsl:variable name="para" as="xs:int">
                     <xsl:number level="any" from="tei:body" count="tei:p"/>
@@ -225,7 +232,15 @@
                         </xsl:attribute>
                     </xsl:otherwise>
                 </xsl:choose>
-                <xsl:value-of select="format-number($lines, '0000')"/>
+                <xsl:choose>
+                    <xsl:when test="@break = 'no'">
+                        <xsl:attribute name="data-label" select="format-number($lines, '0000')"/>
+                        <xsl:attribute name="aria-label" select="format-number($lines, '0000')"/>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:value-of select="format-number($lines, '0000')"/>
+                    </xsl:otherwise>
+                </xsl:choose>
             </a>  
         </xsl:if>
         <xsl:if test="ancestor::tei:note and position() = 1">
