@@ -1237,3 +1237,9 @@ ol {
     overflow: hidden;
     white-space: nowrap;
 }
+
+@media screen and (max-width: 1919px), screen and (max-height: 1199px) {
+    html {
+        font-size: 90%;
+    }
+}
