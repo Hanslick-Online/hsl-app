@@ -39,7 +39,7 @@ function performMarkUrl() {
   // Determine selected options
   var options = {
     done: function() {
-      results = input[0].querySelectorAll("mark");
+      results = document.querySelectorAll(".card-body.yes-index mark");
       currentIndex = 0;
       jumpTo(true);
     }
@@ -51,6 +51,38 @@ function performMarkUrl() {
   // get current url parameters
   let url = new URL(window.location.href);
   let urlParam = new URLSearchParams(url.search);
+  let entityId = urlParam.get("entity");
+  if (entityId) {
+    const entityTarget = entityId.startsWith("#") ? entityId : `#${entityId}`;
+    markInstance.unmark({
+      done: function () {
+        const entityLabels = Array.from(
+          document.querySelectorAll(".card-body.yes-index .entity[data-bs-target][data-entity-label]"),
+        )
+          .filter((entity) => entity.getAttribute("data-bs-target") === entityTarget)
+          .map((entity) => entity.getAttribute("data-entity-label"))
+          .filter((label) => label && label.length >= 3);
+
+        if (!entityLabels.length) {
+          return;
+        }
+
+        const markOptions = Object.assign({}, options);
+        if (entityLabels.some((label) => /\s/.test(label))) {
+          markOptions.separateWordSearch = false;
+          markOptions.accuracy = {
+            value: "exactly",
+            limiters: ["'", "‚", "“", "”", "\"", "\u2019", "\u2018"]
+          };
+          markOptions.acrossElements = true;
+          markOptions.ignoreJoiners = true;
+        }
+        markInstance.mark(Array.from(new Set(entityLabels)), markOptions);
+      },
+    });
+    return;
+  }
+
   if (urlParam.get("mark") === null) {
     urlParam.set("mark", "default");
   } else if (urlParam.get("mark") == "default") {
@@ -90,7 +122,7 @@ function performMark() {
     var options = {
       accrossElements: true,
       done: function() {
-        results = input[0].querySelectorAll("mark");
+        results = document.querySelectorAll(".card-body.yes-index mark");
         currentIndex = 0;
         jumpTo(false);
         setTimeout(() => {
