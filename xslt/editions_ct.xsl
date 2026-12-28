@@ -266,6 +266,7 @@
     <xsl:variable name="id" select="@xml:id"/>
     <xsl:variable name="tokens" select="tokenize(@ref, ' ')"/>
     <xsl:variable name="rendition" select="substring-after(@rendition, '#')"/>
+    <xsl:variable name="entity-label" select="normalize-space(string(.))"/>
     
     <xsl:choose>
         <!-- Handle multiple references -->
@@ -278,21 +279,21 @@
                     <xsl:when test="$type='person'">
                         <xsl:choose>
                             <xsl:when test="$role = 'fictional'">
-                                <span class="figures entity {$rendition}" id="{$id}" data-bs-toggle="modal" data-bs-target="{.}"/>
+                                <span class="figures entity {$rendition}" id="{$id}" data-bs-toggle="modal" data-bs-target="{.}" data-entity-label="{$entity-label}"/>
                             </xsl:when>
                             <xsl:otherwise>
-                                <span class="persons entity {$rendition}" id="{$id}" data-bs-toggle="modal" data-bs-target="{.}"/>
+                                <span class="persons entity {$rendition}" id="{$id}" data-bs-toggle="modal" data-bs-target="{.}" data-entity-label="{$entity-label}"/>
                             </xsl:otherwise>
                         </xsl:choose>
                     </xsl:when>
                     <xsl:when test="$type='place'">
-                        <span class="places entity {$rendition}" id="{$id}" data-bs-toggle="modal" data-bs-target="{.}"/>
+                        <span class="places entity {$rendition}" id="{$id}" data-bs-toggle="modal" data-bs-target="{.}" data-entity-label="{$entity-label}"/>
                     </xsl:when>
                     <xsl:when test="$type='bibl'">
-                        <span class="works entity {$rendition}" id="{$id}" data-bs-toggle="modal" data-bs-target="{.}"/>
+                        <span class="works entity {$rendition}" id="{$id}" data-bs-toggle="modal" data-bs-target="{.}" data-entity-label="{$entity-label}"/>
                     </xsl:when>
                     <xsl:otherwise>
-                        <span class="entity {$rendition}" id="{$id}" data-bs-toggle="modal" data-bs-target="{.}"/>
+                        <span class="entity {$rendition}" id="{$id}" data-bs-toggle="modal" data-bs-target="{.}" data-entity-label="{$entity-label}"/>
                     </xsl:otherwise>
                 </xsl:choose>
             </xsl:for-each>
@@ -313,7 +314,7 @@
                 </xsl:choose>
             </xsl:variable>
             
-            <span class="{$entityClass} entity {$rendition}" id="{$id}" data-bs-toggle="modal" data-bs-target="{$target}"/>
+            <span class="{$entityClass} entity {$rendition}" id="{$id}" data-bs-toggle="modal" data-bs-target="{$target}" data-entity-label="{$entity-label}"/>
             <xsl:apply-templates/>
         </xsl:when>
         

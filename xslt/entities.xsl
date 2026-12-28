@@ -307,7 +307,7 @@
                                                             <ul>
                                                                 <xsl:for-each select="./tei:noteGrp/tei:note">
                                                                     <li>
-                                                                        <a href="{hsl:target-to-html(string(@target))}">
+                                                                        <a href="{concat(hsl:target-to-html(string(@target)), '?entity=', ../../@xml:id)}">
                                                                             <xsl:value-of select="./text()"/>
                                                                         </a>
                                                                     </li>
@@ -531,7 +531,7 @@
                                                             <ul>
                                                                 <xsl:for-each select="./tei:noteGrp/tei:note">
                                                                     <li>
-                                                                        <a href="{hsl:target-to-html(string(@target))}">
+                                                                        <a href="{concat(hsl:target-to-html(string(@target)), '?entity=', ../../@xml:id)}">
                                                                             <xsl:value-of select="./text()"/>
                                                                         </a>
                                                                     </li>
@@ -792,7 +792,7 @@
                                                             <ul>
                                                                 <xsl:for-each select="./tei:noteGrp/tei:note[@type='mentions']">
                                                                     <li>
-                                                                        <a href="{hsl:target-to-html(string(@target))}">
+                                                                        <a href="{concat(hsl:target-to-html(string(@target)), '?entity=', ../../@xml:id)}">
                                                                             <xsl:value-of select="./text()"/>
                                                                         </a>
                                                                     </li>
